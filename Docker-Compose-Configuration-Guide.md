@@ -35,8 +35,8 @@ EXPOSE 3000
 CMD ["npm", "run", "dev"]
 
 ```
-
 ## Explanation of Docker File
+
 ```FROM node:20-alpine```: Specifies the base image for the Docker image, using Node.js version 20 based on the Alpine Linux distribution.
 
 ```WORKDIR /app```: Sets the working directory inside the container to /app. Subsequent commands will be executed in this directory.
@@ -50,3 +50,32 @@ CMD ["npm", "run", "dev"]
 ```EXPOSE 3000```: Informs Docker that the container will listen on port 3000 at runtime. This is a documentation feature and doesn't actually publish the port to the host machine.
 
 ```CMD ["npm", "run", "dev"]```: Specifies the default command to run when the container starts. In this case, it runs the npm run dev command, assuming it is defined as a script in your package.json file.
+
+## Commands of Docker File
+
+- #### 1. Build Images and Start Containers
+
+    ```bash
+    docker-compose up
+    ```
+
+This will launch the application containers in detached mode.
+
+- #### 2. Access the Application
+
+  - Web Application: http://localhost:your-port (replace `your-port` with the specified port in `.env`)
+
+- #### 3. Stopping the Application
+
+  - To stop the application and remove the containers, run:
+
+    ```bash
+    docker-compose down
+    ```
+  - Rebuild and restart the Docker containers:
+
+    ```bash
+    docker-compose down
+    docker-compose build
+    docker-compose up -d
+    ```
