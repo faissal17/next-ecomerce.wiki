@@ -30,27 +30,11 @@ COPY . .
 ## the port
 
 EXPOSE 3000
-## the command for running the app
+## The command for running the app
 
 CMD ["npm", "run", "dev"]
 
 ```
 
-
-## explanation of Docker File
-
-FROM node:20-alpine: Specifies the base image for the Docker image, using Node.js version 20 based on the Alpine Linux distribution.
-
-WORKDIR /app: Sets the working directory inside the container to /app. Subsequent commands will be executed in this directory.
-
-COPY package.json ./ and COPY package-lock.json ./: Copies the package.json and package-lock.json files from the local machine to the /app directory inside the container.
-
-RUN npm install --production: Installs the application dependencies using the npm install command with the --production flag, which skips the installation of development dependencies.
-
-COPY . .: Copies the entire local directory (current context) to the /app directory inside the container. This includes the application code, configuration files, and other necessary files.
-
-EXPOSE 3000: Informs Docker that the container will listen on port 3000 at runtime. This is a documentation feature and doesn't actually publish the port to the host machine.
-
-CMD ["npm", "run", "dev"]: Specifies the default command to run when the container starts. In this case, it runs the npm run dev command, assuming it is defined as a script in your package.json file.
-
-
+## Explanation of Docker File
+```FROM node:20-alpine```: Specifies the base image for the Docker image, using Node.js version 20 based on the Alpine Linux distribution.
