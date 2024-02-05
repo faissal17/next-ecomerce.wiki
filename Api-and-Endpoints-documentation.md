@@ -23,13 +23,14 @@ You can seamlessly switch the example endpoint for various functionalities:
 
 **Note 2 :** Explore further by switching the **`endpoint`** for different functionalities.
 
-## In the next table we will go in details of the API endpoint and their features
+## In the next table we will go into detail about the API endpoint and its features
 
 ### Products
 
 | Endpoint       | HTTP Method | Description         | Request Body                    | Response                 | Access Control           |
 | -------------- | ----------- | ------------------- | ------------------------------- | ------------------------ | ------------------------ 
-| `/user`        | POST        | Add a new user      | User object                     | Newly created user       | Public                   
-| `/user/:id`    | DELETE      | Delete a user       | User ID                         | Confirmation of deletion | Authenticated users only 
-| `/user/:id`    | GET         | Get a user by ID    | N/A                             | User object              | Public        
+| `/product`     | POST        | Add a new product   | product object                  | Newly created user       | Public                   
+| `/product/:id` | DELETE      | Delete a product    | product ID                      | Confirmation of deletion | Authenticated users only 
+| `/product/:id` | GET         | Get a product by ID | N/A                             | product object           | Public        
+| `/product/:id` | update      | update product by ID| N/A                             | product object           | Public        
 
