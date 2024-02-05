@@ -38,6 +38,7 @@ CMD ["npm", "run", "dev"]
 
 ## Explanation of Docker File
 ```FROM node:20-alpine```: Specifies the base image for the Docker image, using Node.js version 20 based on the Alpine Linux distribution.
+
 ```WORKDIR /app```: Sets the working directory inside the container to /app. Subsequent commands will be executed in this directory.
 
 ```COPY package.json ./ and COPY package-lock.json ./```: Copies the package.json and package-lock.json files from the local machine to the /app directory inside the container.
